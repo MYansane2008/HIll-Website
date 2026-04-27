@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Da Gam - stylish apparel and creative fashion products from Coldprint Co.">
+    <title>Da Gam | Coldprint Co</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">
+            <h1>Coldprint Co</h1>
+            <p>Da Gam Apparel</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Bold streetwear with a premium feel</p>
+                <h2>Make Your Look Legendary</h2>
+                <p>Discover modern apparel, premium fabrics, and confident designs built for every day and every stage.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#work">Explore collection</a>
+                    <a class="button button-secondary" href="#contact">Book a custom order</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="section-header">
+                <h2>About Coldprint</h2>
+                <p>We create modern, stylish apparel with a focus on craftsmanship, comfort, and identity.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Coldprint Co is a creative clothing studio driven by fresh ideas and attention to detail. We blend street-ready silhouettes with refined finishing to deliver apparel that feels as good as it looks.</p>
+                    <p>From seasonal drops to custom brand collaborations, our work is designed to help you stand out with confidence.</p>
+                </div>
+                <div class="about-card">
+                    <img src="images/profile-picture.jpg" alt="Madou Yansane">
+                    <h3>Founder & Designer</h3>
+                    <p>Madou Yansane leads the team with a vision for bold apparel, high-quality fabrics, and purposeful design.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="portfolio">
+            <div class="section-header">
+                <h2>Featured Creations</h2>
+                <p>Selected pieces that show the range and craftsmanship of our latest apparel work.</p>
+            </div>
+            <div class="portfolio-grid">
+                <article class="portfolio-card">
+                    <img src="images/project1.jpg" alt="Slim fit jeans design">
+                    <div class="portfolio-copy">
+                        <h3>Mens Slim Fit Jeans 31x34</h3>
+                        <p>A polished, modern denim piece designed for fit, comfort, and everyday style.</p>
+                    </div>
+                </article>
+                <article class="portfolio-card">
+                    <img src="images/project2.jpg" alt="White sweater design">
+                    <div class="portfolio-copy">
+                        <h3>Advanced Fabric White Sweater</h3>
+                        <p>Premium knitwear with a clean silhouette and elevated textures for the season.</p>
+                    </div>
+                </article>
+                <article class="portfolio-card">
+                    <img src="images/bluepolo.png" alt="Blue polo shirt design">
+                    <div class="portfolio-copy">
+                        <h3>Classic Blue Polo</h3>
+                        <p>Timeless polo design with modern tailoring and premium fabric quality.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="section-header">
+                <h2>Contact</h2>
+                <p>Ready to start a project, ask a question, or place an order? Get in touch.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>Send a message</h3>
+                    <form>
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea rows="4" placeholder="Your Message" required></textarea>
+                        <button type="submit">Send</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <p><strong>Email</strong></p>
+                    <p><a href="mailto:hello@coldprint.co">hello@coldprint.co</a></p>
+                    <p><strong>Location</strong></p>
+                    <p>Conakry, Guinea</p>
+                    <p><strong>Follow</strong></p>
+                    <p><a href="https://github.com/yourprofile" target="_blank" rel="noreferrer">Github</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="floating-tab">
+        <p>Spent the summer learning HTML, CSS, and a bit of JavaScript!</p>
+    </div>
+
+    <div id="imageModal" class="image-modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <img id="expandedImage" src="" alt="Expanded image">
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Coldprint Co. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tab = document.querySelector('.floating-tab');
+            setTimeout(() => {
+                tab.style.display = 'none';
+            }, 6000);
+
+            const portfolioImages = document.querySelectorAll('.portfolio-card img');
+            const modal = document.getElementById('imageModal');
+            const expandedImage = document.getElementById('expandedImage');
+            const closeBtn = document.querySelector('.modal-close');
+            let currentImageIndex = 0;
+
+            portfolioImages.forEach((img, index) => {
+                img.addEventListener('click', () => {
+                    currentImageIndex = index;
+                    modal.classList.add('active');
+                    expandedImage.src = img.src;
+                });
+            });
+
+            function navigateImage(direction) {
+                if (!modal.classList.contains('active')) return;
+                
+                currentImageIndex += direction;
+                if (currentImageIndex < 0) {
+                    currentImageIndex = portfolioImages.length - 1;
+                } else if (currentImageIndex >= portfolioImages.length) {
+                    currentImageIndex = 0;
+                }
+                
+                expandedImage.src = portfolioImages[currentImageIndex].src;
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') {
+                    navigateImage(-1);
+                } else if (e.key === 'ArrowRight') {
+                    navigateImage(1);
+                } else if (e.key === 'Escape') {
+                    modal.classList.remove('active');
+                }
+            });
+
+            closeBtn.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
